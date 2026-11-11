@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trusted Adult Pilot | Rocky Mountain Partnership</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #173238;
+      --muted: #496268;
+      --teal: #08776e;
+      --line: #d6e5e2;
+      --tint: #dcefeb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f0f6f5;
+      color: var(--ink);
+      font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+    }
+    main { max-width: 1050px; margin: 28px auto; padding: 0 14px; }
+    header {
+      background: #123c40;
+      color: white;
+      padding: 24px clamp(16px, 4vw, 36px);
+      border-radius: 14px 14px 0 0;
+    }
+    header p, h1 { margin: 0; }
+    h1 { font-size: clamp(1.65rem, 4vw, 2.4rem); }
+    h2, h3, p { margin: 0 0 6px; }
+    h3 { font-size: 1rem; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .brand {
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .badge {
+      background: #ffe8ae;
+      color: #513c13;
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: .8rem;
+      font-weight: 700;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px;
+      background: white;
+      border-bottom: 1px solid var(--line);
+    }
+    button {
+      background: transparent;
+      border: 0;
+      border-radius: 7px;
+      padding: 9px 12px;
+      color: var(--ink);
+      font: inherit;
+      cursor: pointer;
+    }
+    button[aria-pressed="true"] {
+      color: var(--teal);
+      background: var(--tint);
+      font-weight: 700;
+    }
+    button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+    section { padding: 18px clamp(4px, 2vw, 18px); }
+    .kpis, .panels { display: grid; gap: 12px; margin-top: 14px; }
+    .kpis { grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); }
+    .panels { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .metric { display: block; color: var(--teal); font-size: 1.8rem; line-height: 1.2; }
+    .note { color: var(--muted); font-size: .875rem; }
+    .row {
+      display: grid;
+      grid-template-columns: minmax(105px, 1fr) minmax(36px, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+      margin: 9px 0;
+      font-size: .875rem;
+    }
+    meter { width: 100%; }
+    meter::-webkit-meter-optimum-value { background: var(--teal); }
+    meter::-moz-meter-bar { background: var(--teal); }
+    table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+    td, th { padding: 7px 4px; text-align: left; border-bottom: 1px solid var(--line); }
+    td:last-child, th:last-child { text-align: right; }
+    .callout {
+      background: var(--tint);
+      border-left: 3px solid var(--teal);
+      padding: 10px 14px;
+      margin-top: 12px;
+    }
+    @media (max-width: 500px) {
+      main { margin: 0 auto; padding: 0 8px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="top">
+        <span class="brand">Rocky Mountain Partnership</span>
+        <span class="badge">Illustrative data</span>
+      </div>
+      <h1>Trusted Adult Pilot</h1>
+      <p>Funder scorecard · Middle school mentorship and access to afterschool and summer programs</p>
+    </header>
+
+    <nav aria-label="Scorecard views">
+      <button type="button" aria-controls="need" aria-pressed="true">Where support is needed</button>
+      <button type="button" aria-controls="funding" aria-pressed="false">What funding unlocks</button>
+      <button type="button" aria-controls="progress" aria-pressed="false">What changed</button>
+    </nav>
+
+    <section id="need" aria-labelledby="need-title">
+      <h2 id="need-title">Where is the gap?</h2>
+      <p class="note">Illustrative baseline survey across three participating middle schools</p>
+      <div class="kpis">
+        <div class="card">
+          <strong class="metric">52%</strong>
+          Report a trusted adult
+          <div class="note">124 of 240 respondents</div>
+        </div>
+        <div class="card">
+          <strong class="metric">240 / 360</strong>
+          Survey participation
+          <div class="note">67% of invited youth responded</div>
+        </div>
+        <div class="card">
+          <strong class="metric">30</strong>
+          Youth on the mentor waitlist
+          <div class="note">All at School C in this example</div>
+        </div>
+      </div>
+      <div class="panels">
+        <div class="card">
+          <h3>Youth reporting a trusted adult</h3>
+          <div class="row">
+            <span>School A</span>
+            <meter max="100" value="65" aria-hidden="true"></meter>
+            <b>65% · 52/80</b>
+          </div>
+          <div class="row">
+            <span>School B</span>
+            <meter max="100" value="55" aria-hidden="true"></meter>
+            <b>55% · 44/80</b>
+          </div>
+          <div class="row">
+            <span>School C</span>
+            <meter max="100" value="35" aria-hidden="true"></meter>
+            <b>35% · 28/80</b>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Mentor capacity by school</h3>
+          <table>
+            <thead>
+              <tr><th scope="col">School</th><th scope="col">Current slots</th><th scope="col">Waitlist</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>School A</td><td>20</td><td>0</td></tr>
+              <tr><td>School B</td><td>20</td><td>0</td></tr>
+              <tr><td>School C</td><td>20</td><td>30</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="callout">
+        <b>Priority for expansion</b> · School C has the lowest share of survey respondents reporting a trusted adult and the largest mentor waitlist.
+      </div>
+    </section>
+
+    <section id="funding" aria-labelledby="funding-title" hidden>
+      <h2 id="funding-title">What would funding unlock at School C?</h2>
+      <p class="note">Illustrative expansion scenario · Next pilot cycle</p>
+      <div class="kpis">
+        <div class="card"><strong class="metric">$60,000</strong>Proposed expansion cost</div>
+        <div class="card"><strong class="metric">$15,000</strong>Assumed committed funding</div>
+        <div class="card"><strong class="metric">$45,000</strong>Remaining funding request</div>
+      </div>
+      <div class="panels">
+        <div class="card">
+          <h3>Proposed use of funds</h3>
+          <table>
+            <tbody>
+              <tr><td>Mentor recruitment and training</td><td>$25,000</td></tr>
+              <tr><td>School coordination and match support</td><td>$25,000</td></tr>
+              <tr><td>Transportation and participation fees</td><td>$10,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3>School C mentor capacity</h3>
+          <div class="row">
+            <span>Current slots</span>
+            <meter max="50" value="20" aria-hidden="true"></meter>
+            <b>20</b>
+          </div>
+          <div class="row">
+            <span>Projected slots</span>
+            <meter max="50" value="50" aria-hidden="true"></meter>
+            <b>50</b>
+          </div>
+          <p class="note">$2,000 in proposed expansion spending per additional slot</p>
+        </div>
+      </div>
+      <div class="callout">
+        <b>Proposed commitment</b> · Add 30 mentor match slots and report how many were filled and remained active at 90 days.
+      </div>
+    </section>
+
+    <section id="progress" aria-labelledby="progress-title" hidden>
+      <h2 id="progress-title">What changed for participating youth?</h2>
+      <p class="note">Illustrative results from the initial pilot cohort, before the proposed expansion</p>
+      <div class="kpis">
+        <div class="card">
+          <strong class="metric">80%</strong>
+          Active at 90 days
+          <div class="note">48 of 60 matched youth</div>
+        </div>
+        <div class="card">
+          <strong class="metric">30</strong>
+          Enrolled in an afterschool or summer program
+          <div class="note">30 of 60 matched youth</div>
+        </div>
+        <div class="card">
+          <strong class="metric">+20 percentage points</strong>
+          Reported having a trusted adult
+          <div class="note">Among 40 youth with both surveys</div>
+        </div>
+      </div>
+      <div class="panels">
+        <div class="card">
+          <h3>Mentor match milestones</h3>
+          <div class="row">
+            <span>Referred</span>
+            <meter max="90" value="90" aria-hidden="true"></meter>
+            <b>90</b>
+          </div>
+          <div class="row">
+            <span>Matched</span>
+            <meter max="90" value="60" aria-hidden="true"></meter>
+            <b>60</b>
+          </div>
+          <div class="row">
+            <span>Active at 90 days</span>
+            <meter max="90" value="48" aria-hidden="true"></meter>
+            <b>48</b>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Youth reporting a trusted adult</h3>
+          <div class="row">
+            <span>Baseline</span>
+            <meter max="100" value="50" aria-hidden="true"></meter>
+            <b>50% · 20/40</b>
+          </div>
+          <div class="row">
+            <span>Follow-up</span>
+            <meter max="100" value="70" aria-hidden="true"></meter>
+            <b>70% · 28/40</b>
+          </div>
+          <p class="note">Same 40 youth at both points · 67% of matched youth completed both surveys</p>
+        </div>
+      </div>
+      <div class="callout">
+        <b>Next review</b> · RMP and school partners review 90-day retention and survey completion before expanding the pilot.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const viewButtons = document.querySelectorAll('nav button[aria-controls]');
+
+    for (const button of viewButtons) {
+      button.addEventListener('click', () => {
+        for (const viewButton of viewButtons) {
+          const isSelected = viewButton === button;
+          const panel = document.getElementById(viewButton.getAttribute('aria-controls'));
+
+          viewButton.setAttribute('aria-pressed', String(isSelected));
+          panel.hidden = !isSelected;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
